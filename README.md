@@ -1,6 +1,6 @@
 # Polymarket
 
-## 前置只是
+## 前置知识
 
 ### 由早期AMM转Orderbook
 
@@ -26,7 +26,7 @@ Polymarket提供OpenAPI,可通过传入tokenId(即对应选项Id)来获取对应
 
 Oracal最终结果来自: 调用 `ctf-adapter`合约的`getExpectedPayouts`方法来读取结果 如: `[0,1]`
 
-> 以太坊没有小数，因此 0.5 用分数表示，例如 1/2 == 0.5
+> 以太坊没有小数，因此 0.5 用分数表示，例如 1/2 == 0.5  
 > 在ConditionalToken合约中 payoutNumerators 和 payoutDenominator 方法可获取需要的分子和分母值
 
 <!--
@@ -39,20 +39,12 @@ Oracal最终结果来自: 调用 `ctf-adapter`合约的`getExpectedPayouts`方�
 
 ### ERC1155
 
-[EIP-1155 多代币标准](https://eips.ethereum.org/EIPS/eip-1155)与ERC20和ERC721一样都是代币标准
+[EIP-1155 多代币标准](https://eips.ethereum.org/EIPS/eip-1155)与`ERC20`和`ERC721`一样都是代币标准
 
 >代币标准是一组代币必须**遵循和实现的规则与函数**
 
 [ERC-1155 的功能和特点](https://ethereum.org/zh/developers/docs/standards/tokens/erc-1155)：
-
-- 批量传输：通过一次合约调用传输多种资产。
-- 批量查询余额：在一次调用中获取多个资产的余额。
-- 批量审批：审批同一地址的所有代币。
-- Hook：接收代币的钩子函数。
-- 支持非同质化代币：如果供应量仅为 1，将其作为非同质化代币处理。
-- 安全转账规则：安全转账规则集
-
-总结:
+支持批量操作(`safeBatchTransferFrom`/`balanceOfBatch`/ `setApprovalForAll`)
 
 - ERC20(同质化代币): 有数量，token 与 token 之间不区分唯一性
 - ERC721(非同质化代币): 每个 token 都带有 tokenId，体现唯一性，数量永远为 1
@@ -64,12 +56,12 @@ Oracal最终结果来自: 调用 `ctf-adapter`合约的`getExpectedPayouts`方�
 
 ### Conditional Token 条件代币
 
-Conditional Tokens（条件代币） 是基于ERC1155封装，主要用于 预测市场、事件衍生品 和 风险对冲。
+Conditional Tokens（条件代币） 是基于`ERC1155`封装，主要用于 预测市场、事件衍生品 和 风险对冲。
 最早由 Gnosis 推出，现在被很多协议（如预测市场）采用。
 
 通俗的讲就是 Conditional Token 把“一个事件的结果” 变成 可交易的代币
 
-比如 "明天BTC会不会涨？" 它有两个 结果 Yes/No
+比如 "明天BTC会不会涨？" 它有两个 结果 Yes/No  
 Conditional Tokens 就会把你的钱(collateral Token) "拆分"成两个ERC1155代币：
 
 - BTC涨-Yes Token
@@ -77,9 +69,9 @@ Conditional Tokens 就会把你的钱(collateral Token) "拆分"成两个ERC1155
 
 > collateral Token: 抵押代币 一般为稳定币，polymarket为 usdc
 
-例如：
-1个usdc的抵押物 变成 两个条件代币，分给两个人，结果出来后 BTC涨了
-持有Yes Token的人就可以从 Conditional Tokens 合约 中兑换出 1个usdt的抵押物
+例如：  
+1个usdc的抵押物 变成 两个条件代币，分给两个人，结果出来后 BTC涨了  
+持有Yes Token的人就可以从 Conditional Tokens 合约 中兑换出 1个usdt的抵押物  
 No Toekn 则 一文不值
 
 
@@ -113,6 +105,7 @@ No Toekn 则 一文不值
     - v3: `0x157Ce2d672854c848c9b79C49a8Cc6cc89176a49`
     - v2: `0x6A9D222616C90FcA5754cd1333cFD9b7fb6a4F74`
   - adpater对应流程:
+
     ![adpater](./img/adpater.png)
 
 - **TF-Exchange合约**: **Polymarket上用户投注一个问题的答案后会得到ERC1155的token**, 该合约就是用于 ERC1155 资产与 ERC20 抵押资产之间的交换
@@ -288,9 +281,9 @@ function initialize(
 }
 ```
 
-初始化一个问题（question）。
-以原子方式将该问题添加到 Adapter 中，在 ConditionalTokens 框架上进行准备（prepare），并向 `OO` 请求价格。
-如果提供了奖励（reward），调用者必须已批准（approve）Adapter 作为代扣方，
+初始化一个问题（question）。  
+以原子方式将该问题添加到 Adapter 中，在 ConditionalTokens 框架上进行准备（prepare），并向 `OO` 请求价格。  
+如果提供了奖励（reward），调用者必须已批准（approve）Adapter 作为代扣方，  
 并且拥有足够的 rewardToken 来支付价格请求费用。
 
 使用 Adapter 作为 oracle，并将 outcome slot 数量(即结果的数量)固定为 2 来准备（prepare）该 condition。
