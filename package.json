@@ -1,0 +1,11 @@
+{
+	"scripts": {
+		"only_read_call_contarct": "tsx scripts/index.ts"
+	},
+	"dependencies": {
+		"viem": "^2.40.3"
+	},
+	"devDependencies": {
+		"tsx": "^4.21.0"
+	}
+}
